@@ -1,0 +1,104 @@
+---
+title: "Restaurant Sales Analysis - Documentation"
+author: "Albana Meleqi"
+date: "December 10, 2026"
+output: html_document
+---
+
+# AI Assistance Declaration
+
+I used ChatGPT (GPT-6, December 10, 2026) for documentation planning, organization, and formatting suggestions. Prompts and key responses are included in Appendix_AI_Prompts.md. I will verify the document by knitting it in RStudio and checking the content against my working R script. All final calculations are completed by me. I am responsible for the accuracy and originality of this work.
+
+# 1. Purpose
+
+The purpose of this project is to demonstrate how R can be used to organize and analyze restaurant sales information. Using a synthetic dataset, the project examines food and beverage sales and transaction activity.
+
+The analysis provides an introductory example of how data analysis can support restaurant management decisions.
+
+# 2. Dataset and Inputs
+
+The project uses a synthetic dataset named `synthetic_restaurant_sales.csv`.
+
+The dataset contains the following variables:
+
+- **Date:** The date when sales were recorded.
+- **Category:** The sales category, either food or beverage.
+- **Sales:** The recorded sales amount.
+- **Transactions:** The number of transactions.
+
+# 3. Analysis Process
+
+The R script performs the following steps:
+
+1. Imports the synthetic restaurant sales dataset.
+2. Displays the first few records.
+3. Examines the structure and summary of the dataset.
+4. Calculates total sales by category.
+5. Calculates total transactions by category.
+6. Creates a bar chart comparing food and beverage sales.
+
+# 4. R Code Examples
+
+The following examples illustrate the main functions used in the analysis.
+
+## Importing the Dataset
+
+```{r, eval=FALSE}
+sales_data <- read.csv("synthetic_restaurant_sales.csv")
+```
+
+## Summarizing Sales by Category
+
+```{r, eval=FALSE}
+sales_by_category <- aggregate(
+  sales ~ category,
+  data = sales_data,
+  FUN = sum
+)
+
+print(sales_by_category)
+```
+
+## Creating a Bar Chart
+
+```{r, eval=FALSE}
+barplot(
+  sales_by_category$sales,
+  names.arg = sales_by_category$category,
+  main = "Restaurant Sales by Category",
+  xlab = "Sales Category",
+  ylab = "Total Sales",
+  col = "lightblue"
+)
+```
+
+# 5. Expected Outputs
+
+The analysis produces:
+
+- A preview of the dataset.
+- Information about the dataset structure.
+- Descriptive summaries.
+- Total sales by food and beverage category.
+- Total transactions by category.
+- A bar chart comparing sales categories.
+
+# 6. Verification
+
+The script was executed in RStudio to check that the dataset imported correctly and that the summaries and chart were generated.
+
+The calculated totals must also be independently checked using a spreadsheet, as required by the assignment instructions.
+
+The R Markdown document will be previewed in RStudio to verify that its headings, formatting, and code examples display correctly.
+
+# 7. Limitations
+
+This project uses synthetic data created for educational purposes. The results do not represent an actual restaurant or its financial performance.
+
+The analysis is introductory and focuses on basic sales summaries rather than advanced statistical methods.
+
+# 8. Conclusion
+
+This project demonstrates how R can be used to organize restaurant sales information, summarize performance by category, and present findings visually.
+
+Clear documentation makes the analysis easier to understand, review, and reproduce. These skills are useful for hospitality managers who want to use data to support operational decisions.
